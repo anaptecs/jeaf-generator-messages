@@ -820,6 +820,35 @@ public final class ErrorCodes {
    * types are generated. Keep the dependency of only one OpenAPI specification to the package.
    */
   public static final ErrorCode PACKAGE_IN_SEVERAL_OPENAPI_SPECS;
+
+  /**
+   * «TypeRestriction» either restricts a property or parameter to the types in allowedTypes or excludes the types in
+   * notAllowedTypes. Both at the same time are not supported. If both are set, JEAF Generator only uses allowedTypes.
+   */
+  public static final ErrorCode TYPE_RESTRICTION_BOTH_LISTS_SET;
+
+  /**
+   * Without allowedTypes or notAllowedTypes a «TypeRestriction» does not restrict anything.
+   */
+  public static final ErrorCode TYPE_RESTRICTION_NO_LIST_SET;
+
+  /**
+   * «TypeRestriction» restricts the types that may be used for a polymorphic property or parameter. This requires a
+   * class of the model that has subclasses as type.
+   */
+  public static final ErrorCode TYPE_RESTRICTION_WITHOUT_SUBCLASSES;
+
+  /**
+   * allowedTypes and notAllowedTypes contain the fully qualified Java names of the type of the property or parameter or
+   * of its subclasses. Other names cause compile errors in the generated code or do not restrict anything.
+   */
+  public static final ErrorCode TYPE_RESTRICTION_UNKNOWN_TYPE;
+
+  /**
+   * allowSubtypes only applies to allowedTypes. Types in notAllowedTypes are always matched using the exact runtime
+   * type.
+   */
+  public static final ErrorCode TYPE_RESTRICTION_ALLOW_SUBTYPES_WITHOUT_EFFECT;
   /**
    * Static initializer contains initialization for all generated constants.
    */
@@ -962,6 +991,11 @@ public final class ErrorCodes {
     UNRESOLVED_OPENAPI_REFERENCE = lRepository.getErrorCode(9217);
     OPENAPI_SPEC_CIRCULAR_DEPENDENCY = lRepository.getErrorCode(9218);
     PACKAGE_IN_SEVERAL_OPENAPI_SPECS = lRepository.getErrorCode(9219);
+    TYPE_RESTRICTION_BOTH_LISTS_SET = lRepository.getErrorCode(9220);
+    TYPE_RESTRICTION_NO_LIST_SET = lRepository.getErrorCode(9221);
+    TYPE_RESTRICTION_WITHOUT_SUBCLASSES = lRepository.getErrorCode(9222);
+    TYPE_RESTRICTION_UNKNOWN_TYPE = lRepository.getErrorCode(9223);
+    TYPE_RESTRICTION_ALLOW_SUBTYPES_WITHOUT_EFFECT = lRepository.getErrorCode(9224);
     // Handle all localized strings.
   }
 
