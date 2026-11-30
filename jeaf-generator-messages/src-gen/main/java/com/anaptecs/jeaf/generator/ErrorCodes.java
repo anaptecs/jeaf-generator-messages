@@ -849,6 +849,20 @@ public final class ErrorCodes {
    * type.
    */
   public static final ErrorCode TYPE_RESTRICTION_ALLOW_SUBTYPES_WITHOUT_EFFECT;
+
+  /**
+   * A class with a template binding binds the template parameters of a generic class to concrete types. In Java the
+   * generic class is used together with the concrete types, so no class of its own is generated. Stereotypes like
+   * «POJO», «ServiceObject», «DomainObject», «PersistentObject» or «QueryObject» would generate one. For OpenAPI, where
+   * generics are not available, the class can be marked as «OpenAPIType».
+   */
+  public static final ErrorCode TEMPLATE_BINDING_WITH_JAVA_CLASS_STEREOTYPE;
+
+  /**
+   * «OpenAPIDataType» does not support generics. Template bindings can only be used together with «OpenAPIType» or for
+   * Java generics without stereotype.
+   */
+  public static final ErrorCode TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE;
   /**
    * Static initializer contains initialization for all generated constants.
    */
@@ -996,6 +1010,8 @@ public final class ErrorCodes {
     TYPE_RESTRICTION_WITHOUT_SUBCLASSES = lRepository.getErrorCode(9222);
     TYPE_RESTRICTION_UNKNOWN_TYPE = lRepository.getErrorCode(9223);
     TYPE_RESTRICTION_ALLOW_SUBTYPES_WITHOUT_EFFECT = lRepository.getErrorCode(9224);
+    TEMPLATE_BINDING_WITH_JAVA_CLASS_STEREOTYPE = lRepository.getErrorCode(9225);
+    TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE = lRepository.getErrorCode(9226);
     // Handle all localized strings.
   }
 
